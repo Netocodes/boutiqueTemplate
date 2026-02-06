@@ -19,7 +19,10 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@lib/*": ["/src/app/lib/*"],
+      "@ui/*": ["/src/app/components/ui/*"],
+      "@components/*": ["/src/app/components/*"]
     }
   },
   "include": [

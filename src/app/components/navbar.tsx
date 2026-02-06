@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Shield } from "lucide-react";
+import { Menu, X, Shield, ShoppingCart } from "lucide-react";
 
 const navLinks = [
     { label: "Store", href: "/store" },
@@ -22,7 +22,7 @@ const MainNavbar: React.FC = () => {
         <header className="sticky top-0 z-40  backdrop-blur-xl">
             <div className="mx-auto w-full  md:max-w-10/12 px-4 pt-4 pb-3 md:px-6 lg:px-8">
                 {/* Floating glass nav */}
-                <nav className="relative flex items-center justify-between gap-4 rounded-full border border-white/10 bg-slate-900/80 px-3 py-2 shadow-[0_18px_45px_rgba(0,0,0,0.45)] backdrop-blur-2xl">
+                <nav className="relative flex items-center justify-between gap-4 rounded-full border border-white/10 bg-background/75 px-3 py-3 shadow-[0_18px_45px_rgba(0,0,0,0.45)] backdrop-blur-2xl">
                     {/* Left: Logo */}
                     <Link
                         href="/"
@@ -35,7 +35,7 @@ const MainNavbar: React.FC = () => {
                             </span>
                         </div>
                         <div className="hidden flex-col leading-tight sm:flex">
-                            <span className="text-xs font-semibold tracking-[0.22em] uppercase text-slate-50">
+                            <span className="text-xs font-semibold tracking-[0.22em] uppercase text-gray-dim">
                                 Luxe Boutique
                             </span>
                             <span className="text-[11px] text-slate-400">
@@ -75,16 +75,17 @@ const MainNavbar: React.FC = () => {
                             href="/admin"
                             className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-slate-900/70 px-3 py-1.5 text-[11px] font-medium text-slate-200 shadow-sm hover:border-amber-300/70 hover:text-amber-100"
                         >
-                            <Shield className="h-3.5 w-3.5" />
-                            <span>Admin</span>
+                            <ShoppingCart className="h-3.5 w-3.5" />
+
                         </Link>
 
                         {/* Customer sign in */}
                         <Link
                             href="/auth/signin"
-                            className="inline-flex items-center justify-center rounded-full bg-white px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-950 shadow-md shadow-white/30 hover:bg-amber-200"
+                            className="inline-flex items-center justify-center gap-x-2 rounded-full bg-white px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-950 shadow-md shadow-white/30 hover:bg-amber-200"
                         >
-                            Sign in
+                            <Shield className="h-3.5 w-3.5" />
+                            <span>Admin</span>
                         </Link>
                     </div>
 
@@ -101,7 +102,7 @@ const MainNavbar: React.FC = () => {
 
                 {/* Mobile menu */}
                 {open && (
-                    <div className="mt-2 rounded-3xl border border-white/10 bg-slate-950/95 p-3 text-sm text-slate-100 shadow-2xl shadow-black/60 md:hidden">
+                    <div className="mt-2 rounded-3xl border border-white/10 bg-secondary-foreground p-3 text-sm text-slate-100 shadow-2xl shadow-black/60 md:hidden">
                         <div className="flex flex-col gap-1">
                             {navLinks.map((link) => {
                                 const active = isActive(link.href);
