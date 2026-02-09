@@ -66,7 +66,7 @@ const ProjectOverView = () => {
                 {/* Heading + vertical line */}
                 <div className="flex flex-col items-center mb-10 md:mb-14">
                     <div className="hidden md:block h-8 w-px bg-neutral-300 mb-3" />
-                    <span className="text-[11px] tracking-[0.28em] uppercase text-neutral-500">
+                    <span className="text-[21px] tracking-[0.28em] uppercase text-neutral-500">
                         Categories
                     </span>
                     <div className="hidden md:block h-8 w-px bg-neutral-300 mt-3" />
